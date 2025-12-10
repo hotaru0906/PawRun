@@ -19,6 +19,9 @@ public class LogoSceneTransition : MonoBehaviour
     [Header("Model Camera")]
     [SerializeField] private Camera modelCamera;
     [SerializeField] private string sceneWithModelCamera = "MainMenu"; // Tên scene có camera model
+    
+    // Callback khi reverse transition hoàn tất
+    public System.Action OnReverseTransitionComplete;
 
     private void Awake()
     {
@@ -201,6 +204,9 @@ public class LogoSceneTransition : MonoBehaviour
 
         // Enable model camera after reverse transition (only in specific scene)
         EnableModelCameraIfInCorrectScene();
+        
+        // Gọi callback để báo game có thể bắt đầu
+        OnReverseTransitionComplete?.Invoke();
     }
 
     public bool IsReadyForTransition()

@@ -11,6 +11,10 @@ public class UIVFX : MonoBehaviour
     [SerializeField] private float fadeOutDuration = 0.5f;
     [SerializeField] private Vector3 startScale = Vector3.zero;
     [SerializeField] private Vector3 endScale = Vector3.one;
+    
+    // Public properties để UIManager có thể truy cập
+    public float FadeOutDuration => fadeOutDuration;
+    public float FadeInDuration => fadeInDuration;
 
     void Start()
     {
