@@ -47,6 +47,11 @@ public class UIManager : MonoBehaviour
         if (player != null)
         {
             player.OnGameOver.AddListener(OnPlayerDeath);
+            Debug.Log("UIManager: Player event registered successfully!");
+        }
+        else
+        {
+            Debug.LogWarning("UIManager: Player not found! GameOver UI won't work.");
         }
         
         // Nếu có logo transition, pause game cho đến khi animation xong
@@ -111,7 +116,13 @@ public class UIManager : MonoBehaviour
     
     private void OnPlayerDeath()
     {
-        if (isGameEnded) return;
+        Debug.Log("UIManager: OnPlayerDeath called!");
+        
+        if (isGameEnded)
+        {
+            Debug.Log("UIManager: Game already ended, skipping GameOver UI");
+            return;
+        }
         
         isGameEnded = true;
         StartCoroutine(ShowGameOverWithDelay());
@@ -119,14 +130,29 @@ public class UIManager : MonoBehaviour
     
     private IEnumerator ShowGameOverWithDelay()
     {
+        Debug.Log($"UIManager: Waiting {gameOverDelay} seconds before showing GameOver UI...");
+        
         // Đợi enemy đi đến player
         yield return new WaitForSeconds(gameOverDelay);
         
+        Debug.Log("UIManager: Showing GameOver UI now!");
         Time.timeScale = 0f;
         
         if (gameOverPanel != null)
         {
-            gameOverVFX?.FadeInUI();
+            if (gameOverVFX != null)
+            {
+                gameOverVFX.FadeInUI();
+                Debug.Log("UIManager: GameOver VFX triggered!");
+            }
+            else
+            {
+                Debug.LogWarning("UIManager: gameOverVFX is null!");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("UIManager: gameOverPanel is null!");
         }
     }
     

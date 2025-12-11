@@ -28,7 +28,13 @@ public class UIVFX : MonoBehaviour
 
     public void FadeInUI()
     {
-        if (canvasGroup == null) return;
+        if (canvasGroup == null)
+        {
+            Debug.LogWarning("UIVFX: canvasGroup is null in FadeInUI!");
+            return;
+        }
+
+        Debug.Log($"UIVFX: FadeInUI called on {gameObject.name}");
 
         canvasGroup.alpha = 0f;
         canvasGroup.transform.localScale = startScale;

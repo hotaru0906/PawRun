@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Test/Hotaru/Menu Scene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/Scenes/Test/Hotaru/Play Scene 1.unity
+    guid: 24ee45c78532ad8418d409769c268d3a
+  - enabled: 1
     path: Assets/Scenes/Test/Hotaru/Play Scene.unity
     guid: 75d5f4253d8035241bc25f51c33d4ae6
   m_configObjects:
