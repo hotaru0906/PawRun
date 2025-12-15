@@ -67,10 +67,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64289ede62b4dc64da6b08d187600aae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemType: 1
+  itemType: 0
   coinValue: 50
   boostDuration: 5
   boostSpeedMultiplier: 2
+  enableRotation: 1
+  rotationSpeed: {x: 0, y: 100, z: 0}
 --- !u!1001 &5906557912236158740
 PrefabInstance:
   m_ObjectHideFlags: 0

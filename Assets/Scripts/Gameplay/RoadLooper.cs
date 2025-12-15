@@ -158,8 +158,8 @@ public class RoadLooper : MonoBehaviour
         GameObject farthest = GetFarthestRoad();
         
         // Spawn finish line phía trước đường xa nhất
-        Vector3 finishPos = farthest.transform.position + new Vector3(0, 0, roadLength * 1.5f);
-        finishLineObject = Instantiate(finishLinePrefab, finishPos, Quaternion.identity);
+        Vector3 finishPos = farthest.transform.position + new Vector3(0, -1.33f, roadLength * 1.5f);
+        finishLineObject = Instantiate(finishLinePrefab, finishPos, finishLinePrefab.transform.rotation);
         
         // Thêm trigger để detect player
         FinishLine finishScript = finishLineObject.GetComponent<FinishLine>();

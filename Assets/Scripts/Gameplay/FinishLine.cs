@@ -4,7 +4,6 @@ using UnityEngine.Events;
 public class FinishLine : MonoBehaviour
 {
     public UnityAction onFinishReached;
-    
     private bool triggered = false;
 
     void OnTriggerEnter(Collider other)
@@ -14,15 +13,16 @@ public class FinishLine : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             triggered = true;
-            Debug.Log("\u2605\u2605\u2605 FINISH LINE REACHED! \u2605\u2605\u2605");
+            Debug.Log("★★★ FINISH LINE REACHED! ★★★");
             
             // Gọi callback (RoadLooper)
             onFinishReached?.Invoke();
             
-            // Hiển thị Win UI
-            if (UIManager.Instance != null)
+            // Bắt đầu ending sequence
+            EndingController endingController = FindFirstObjectByType<EndingController>();
+            if (endingController != null)
             {
-                UIManager.Instance.ShowWinUI();
+                endingController.StartEndingSequence();
             }
         }
     }

@@ -61,6 +61,12 @@ public class Item : MonoBehaviour
 
     void CollectBoost()
     {
+        // Cập nhật ScoreManager trước
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.CollectBoost();
+        }
+        
         // Kích hoạt boost cho player
         Player player = FindFirstObjectByType<Player>();
         if (player != null)

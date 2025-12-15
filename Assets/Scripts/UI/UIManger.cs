@@ -125,6 +125,10 @@ public class UIManager : MonoBehaviour
         }
         
         isGameEnded = true;
+        if (SoundController.Instance != null)
+        {
+            SoundController.Instance.PlaySFX("dogcry");
+        }
         StartCoroutine(ShowGameOverWithDelay());
     }
     

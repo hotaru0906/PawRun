@@ -7,6 +7,8 @@ public class CustomizeController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI skinNameText; // Text hiển thị tên skin
     
     [Header("Skin Settings")]
+    [SerializeField] private GameObject[] skinPrefabs; // Mảng chứa các prefab chó (Chó vàng, Chó đen)
+    
     private string[] skinNames = new string[] 
     { 
         "Cậu Vàng", 
@@ -23,6 +25,7 @@ public class CustomizeController : MonoBehaviour
         selectedSkinIndex = currentSkinIndex;
         
         UpdateSkinDisplay();
+        UpdateSkinPreview();
     }
     
     // Nút Next - chuyển sang skin tiếp theo
@@ -35,6 +38,7 @@ public class CustomizeController : MonoBehaviour
         }
         
         UpdateSkinDisplay();
+        UpdateSkinPreview();
         
         // Play sound nếu có
         if (SoundController.Instance != null)
@@ -53,6 +57,7 @@ public class CustomizeController : MonoBehaviour
         }
         
         UpdateSkinDisplay();
+        UpdateSkinPreview();
         
         // Play sound nếu có
         if (SoundController.Instance != null)
@@ -66,7 +71,7 @@ public class CustomizeController : MonoBehaviour
     {
         currentSkinIndex = selectedSkinIndex;
         
-        // Lưu skin đã chọn
+        // Lưu skin đã chọn vào PlayerPrefs
         PlayerPrefs.SetInt("CurrentSkin", currentSkinIndex);
         PlayerPrefs.Save();
         
@@ -78,7 +83,11 @@ public class CustomizeController : MonoBehaviour
             SoundController.Instance.PlaySFX("Confirm");
         }
         
-        // TODO: Áp dụng skin vào player model (sẽ làm sau)
+        // Notify GameManager nếu cần
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnSkinChanged(currentSkinIndex);
+        }
     }
     
     // Cập nhật text hiển thị tên skin
@@ -87,6 +96,30 @@ public class CustomizeController : MonoBehaviour
         if (skinNameText != null)
         {
             skinNameText.text = skinNames[selectedSkinIndex];
+        }
+    }
+    
+    // Cập nhật preview skin (bật/tắt prefab)
+    void UpdateSkinPreview()
+    {
+        if (skinPrefabs == null || skinPrefabs.Length == 0) return;
+        
+        // Tắt tất cả skin
+        for (int i = 0; i < skinPrefabs.Length; i++)
+        {
+            if (skinPrefabs[i] != null)
+            {
+                skinPrefabs[i].SetActive(false);
+            }
+        }
+        
+        // Bật skin đang được chọn
+        if (selectedSkinIndex >= 0 && selectedSkinIndex < skinPrefabs.Length)
+        {
+            if (skinPrefabs[selectedSkinIndex] != null)
+            {
+                skinPrefabs[selectedSkinIndex].SetActive(true);
+            }
         }
     }
     

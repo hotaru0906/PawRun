@@ -26,6 +26,9 @@ public class Player : MonoBehaviour
     [SerializeField] private string crashSoundName = "Crash";
     [SerializeField] private string boostSoundName = "Boost";
     
+    [Header("Skin Settings")]
+    [SerializeField] private GameObject[] skinModels; // Mảng chứa các model chó trong Player
+    
     // Health system
     private int currentHealth;
     private float healthRegenTimer = 0f;
@@ -68,6 +71,7 @@ public class Player : MonoBehaviour
         // Khởi tạo health
         currentHealth = maxHealth;
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        ApplySkin();
     }
 
     void Update()
@@ -302,9 +306,6 @@ public class Player : MonoBehaviour
         {
             enemy.StayAtPlayer();
         }
-        
-        // Có thể thêm hiệu ứng chết ở đây
-        // Ví dụ: animation, sound, particle effects
     }
     
     void OnTriggerEnter(Collider other)
@@ -368,6 +369,47 @@ public class Player : MonoBehaviour
             float xPos = (i - 1) * laneDistance;
             Vector3 lanePos = new Vector3(xPos, transform.position.y, transform.position.z);
             Gizmos.DrawWireSphere(lanePos, 0.5f);
+        }
+    }
+    
+    // Apply skin dựa vào GameManager
+    void ApplySkin()
+    {
+        if (skinModels == null || skinModels.Length == 0)
+        {
+            Debug.LogWarning("Skin models not assigned!");
+            return;
+        }
+        
+        int skinIndex = 0;
+        
+        // Lấy skin từ GameManager hoặc PlayerPrefs
+        if (GameManager.Instance != null)
+        {
+            skinIndex = GameManager.Instance.GetCurrentSkinIndex();
+        }
+        else
+        {
+            skinIndex = PlayerPrefs.GetInt("CurrentSkin", 0);
+        }
+        
+        // Tắt tất cả skin models
+        for (int i = 0; i < skinModels.Length; i++)
+        {
+            if (skinModels[i] != null)
+            {
+                skinModels[i].SetActive(false);
+            }
+        }
+        
+        // Bật skin được chọn
+        if (skinIndex >= 0 && skinIndex < skinModels.Length)
+        {
+            if (skinModels[skinIndex] != null)
+            {
+                skinModels[skinIndex].SetActive(true);
+                Debug.Log($"Applied skin index: {skinIndex}");
+            }
         }
     }
 }
