@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 
 public class Player : MonoBehaviour
 {
@@ -28,6 +29,10 @@ public class Player : MonoBehaviour
     
     [Header("Skin Settings")]
     [SerializeField] private GameObject[] skinModels; // Mảng chứa các model chó trong Player
+    
+    [Header("Game Over Settings")]
+    [SerializeField] private UIVFX gameOverVFX; // Reference đến GameOver VFX
+    [SerializeField] private float gameOverDelay = 2f; // Thời gian delay trước khi hiện GameOver UI
     
     // Health system
     private int currentHealth;
@@ -305,6 +310,36 @@ public class Player : MonoBehaviour
         if (enemy != null)
         {
             enemy.StayAtPlayer();
+        }
+        
+        // Play dog cry sound
+        if (SoundController.Instance != null)
+        {
+            SoundController.Instance.PlaySFX("dogcry");
+        }
+        
+        // Hiển thị GameOver UI sau delay
+        StartCoroutine(ShowGameOverUI());
+    }
+    
+    private IEnumerator ShowGameOverUI()
+    {
+        Debug.Log($"Player: Waiting {gameOverDelay} seconds before showing GameOver UI...");
+        
+        // Đợi enemy đi đến player
+        yield return new WaitForSeconds(gameOverDelay);
+        
+        Debug.Log("Player: Showing GameOver UI now!");
+        
+        // Hiển thị GameOver UI
+        if (gameOverVFX != null)
+        {
+            gameOverVFX.FadeInUI();
+            Debug.Log("Player: GameOver VFX triggered!");
+        }
+        else
+        {
+            Debug.LogWarning("Player: gameOverVFX is not assigned!");
         }
     }
     

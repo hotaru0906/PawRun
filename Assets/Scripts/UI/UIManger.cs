@@ -140,7 +140,7 @@ public class UIManager : MonoBehaviour
         yield return new WaitForSeconds(gameOverDelay);
         
         Debug.Log("UIManager: Showing GameOver UI now!");
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
         
         if (gameOverPanel != null)
         {
@@ -181,7 +181,7 @@ public class UIManager : MonoBehaviour
         if (isGameEnded) return;
         
         isGameEnded = true;
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
         
         if (winPanel != null)
         {

@@ -4173,7 +4173,7 @@ MonoBehaviour:
   logoTransition: {fileID: 1667138452}
   homeSceneName: Menu Scene
   gameSceneName: Play Scene 1
-  gameOverDelay: 3
+  gameOverDelay: 2
 --- !u!114 &1804376165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4241,7 +4241,7 @@ MonoBehaviour:
   boostPrefabs:
   - {fileID: 8729803199677445910, guid: 4f31237ed7c0f2a41bec6c926bb9f8dd, type: 3}
   finishLinePrefab: {fileID: 7917752906807049729, guid: 1162c0c4711ac554185e40e242470a44, type: 3}
-  finishTime: 120
+  finishTime: 10
 --- !u!4 &1804376168
 Transform:
   m_ObjectHideFlags: 0
@@ -5017,6 +5017,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2039551864}
   m_CullTransparentMesh: 1
+--- !u!1 &2061601508 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9124369511676084912, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+  m_PrefabInstance: {fileID: 3730743490489549253}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2113098181
 GameObject:
   m_ObjectHideFlags: 0
@@ -5204,13 +5209,45 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: gameOverVFX
+      value: 
+      objectReference: {fileID: 1892907509}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: gameOverDelay
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
       propertyPath: OnGameOver.m_PersistentCalls.m_Calls.Array.size
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: OnGameOver.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: OnGameOver.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2061601508}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: OnGameOver.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: OnGameOver.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ShowWinUI
       objectReference: {fileID: 0}
     - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
       propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 5125339044335484304}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: OnGameOver.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7520949375884479294, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
+      propertyPath: OnGameOver.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 9124369511676084912, guid: dd47f8cc338b9674fbb0712ec4ff78ba, type: 3}
       propertyPath: m_Name
       value: Player
